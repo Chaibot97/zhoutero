@@ -1,0 +1,130 @@
+{
+  "title": "Transformer 与序列建模 | Attention Is All You Need",
+  "thesis": "Transformer 用注意力连接不同位置，减少训练中的顺序依赖。英德翻译实验和固定计算量的消融分别检验了整体效果和多头设计。\nEN: The Transformer connects positions through attention to reduce sequential work during training. English-to-German translation evaluates the full model, and a fixed-compute ablation examines attention heads.",
+  "sourceMD5": "18e1b007a1dab45b30cc861ba2dfda25",
+  "children": [
+    {
+      "label": "用注意力处理序列 | Attention for sequences",
+      "type": "chapter",
+      "summary": "作者提出以注意力完成序列中不同位置之间的信息传递，去掉了循环计算和卷积。\nEN: The architecture uses attention to exchange information across positions and removes recurrence and convolution.",
+      "evidence": {
+        "paragraph": "p1.12",
+        "start": 241,
+        "stop": 395,
+        "sha256": "ed7631200a18f20fc81a069dbaec1e4780737fd416877c9496ab815a38eb1fd7"
+      },
+      "children": [
+        {
+          "label": "训练的并行瓶颈 | Limits on parallel training",
+          "type": "argument",
+          "summary": "循环模型依赖前一个位置的隐藏状态，单条训练样本内部难以并行计算。序列变长时，瓶颈更明显。\nEN: Each recurrent state depends on its predecessor. This constrains parallel work within a training example, especially for long sequences.",
+          "evidence": {
+            "paragraph": "p2.3",
+            "start": 285,
+            "stop": 421,
+            "sha256": "471e4edc687b1a352b93e624faf0aef6a36faf986b76bf548f706e78fe3faa9e"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "编码器的组成 | Encoder structure",
+      "type": "chapter",
+      "summary": "编码器堆叠六层。每层先让各个位置通过多头自注意力交换信息，再对每个位置独立执行前馈变换。\nEN: Each of six encoder layers mixes positions through multi-head self-attention, then applies a feed-forward transformation at each position.",
+      "evidence": {
+        "paragraph": "p3.4",
+        "start": 0,
+        "stop": 234,
+        "sha256": "48f21827cddacc82851ee9fc6da638bb7f7ad0b0112d4c4573afd4cb1eb0908a"
+      },
+      "children": [
+        {
+          "label": "缩放点积 | Scaled dot products",
+          "type": "argument",
+          "summary": "查询与键的点积先除以键维度的平方根，再经 softmax 得到对值向量的权重。\nEN: The softmax weights over values come from query–key dot products scaled by the inverse square root of the key dimension.",
+          "evidence": {
+            "paragraph": "p4.5",
+            "start": 160,
+            "stop": 301,
+            "sha256": "b2278a0058b55ba4ad8cf070920bce55d772717400ad67c05184e060b01faadb"
+          },
+          "children": []
+        },
+        {
+          "label": "多个头的分工 | Multiple heads",
+          "type": "argument",
+          "summary": "并行的注意力头可以一起利用不同表示子空间、不同位置的信息。单头汇总可能掩盖这些差异。\nEN: Multiple heads can combine signals from different positions and representation subspaces that a single average could obscure.",
+          "evidence": {
+            "paragraph": "p5.2",
+            "start": 0,
+            "stop": 189,
+            "sha256": "be50bef9d05264591898ec2a7afeabdf2249c09e51d2d19113f8aefab58546ce"
+          },
+          "children": []
+        },
+        {
+          "label": "位置信息 | Encoding order",
+          "type": "argument",
+          "summary": "编码器和解码器都在输入嵌入中加入位置编码，让网络获得词序信息。\nEN: The encoder and decoder add positional encodings to their input embeddings so the model can use token order.",
+          "evidence": {
+            "paragraph": "p6.4",
+            "start": 227,
+            "stop": 343,
+            "sha256": "8204c8ac33b1f3f424b3183431e88eed74966eaf45e8198e33ec403202bddb05"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "比较顺序操作数 | Sequential operations",
+      "type": "chapter",
+      "summary": "一次全局自注意力层连接各位置所需的顺序操作数为常数，循环层则随序列长度线性增长。这个比较只涉及顺序依赖。\nEN: Connecting positions in a self-attention layer takes a constant number of sequential operations, versus linear growth for recurrence. This comparison concerns sequential depth.",
+      "evidence": {
+        "paragraph": "p6.14",
+        "start": 0,
+        "stop": 189,
+        "sha256": "a2e5206cde781085d5f7a6df88af11098edb8ed98770c52311819d17bf50a4fd"
+      },
+      "children": []
+    },
+    {
+      "label": "翻译结果 | Translation results",
+      "type": "chapter",
+      "summary": "大模型在 WMT 2014 英译德上得到 28.4 BLEU，训练使用 8 张 P100，历时 3.5 天。\nEN: On WMT 2014 English-to-German, the large model scored 28.4 BLEU after 3.5 days of training on eight P100 GPUs.",
+      "evidence": {
+        "paragraph": "p8.16",
+        "start": 0,
+        "stop": 369,
+        "sha256": "8d0c585db6cfefb82adbbfca5afd876695be88285167372e91cec79bf83a0713"
+      },
+      "children": [
+        {
+          "label": "固定计算量的消融 | Fixed-compute ablation",
+          "type": "argument",
+          "summary": "作者同时调整头数和键值维度来保持计算量。单头比最佳设置低 0.9 BLEU，过多的头同样损害翻译质量。\nEN: The authors vary head count and key/value dimensions at fixed compute. One head trails the best configuration by 0.9 BLEU, and too many heads also hurt quality.",
+          "evidence": {
+            "paragraph": "p9.12",
+            "start": 0,
+            "stop": 290,
+            "sha256": "6b7a8c08a79833fe5e59e66ac23e03f1968f5e758a748377f26b148a1698fde1"
+          },
+          "children": []
+        },
+        {
+          "label": "跨任务边界 | Transfer limits",
+          "type": "argument",
+          "summary": "在英语成分句法分析中，表 4 仍有一个已发表模型优于作者的结果，说明迁移表现需要按任务判断。\nEN: Table 4 leaves one previously reported model ahead on English constituency parsing, illustrating why transfer needs a task-specific evaluation.",
+          "evidence": {
+            "paragraph": "p10.4",
+            "start": 0,
+            "stop": 237,
+            "sha256": "1cd2d1782afa01b0d4c08d29e6fc67dd514298cb6f3733d0592094b88b022548"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

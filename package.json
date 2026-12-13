@@ -1,13 +1,13 @@
 {
-  "name": "zotero-zhutero",
-  "version": "0.1.0",
-  "description": "AI-powered reading framework generator for Zotero",
+  "name": "zhoutero",
+  "version": "1.6.2",
+  "description": "Zhoutero for Zotero 10 and Codex",
   "scripts": {
     "build": "node build.js",
-    "dev": "node build.js --dev"
+    "test": "node build.js && node --test tests/*.test.js && python3 -m unittest discover -s tests",
+    "test:zotero": "node build.js && python3 tests/zotero/run.py"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0",
     "adm-zip": "^0.5.16"
   }
 }

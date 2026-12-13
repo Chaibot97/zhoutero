@@ -1,20 +1,16 @@
 #!/usr/bin/env node
 
 /**
- * Build script for Zhutero Zotero plugin.
- * Packages everything into an .xpi file using adm-zip (pure Node, so
- * the build works on macOS, Linux, AND Windows without depending on a
- * system `zip` binary).
+ * Local Zhoutero release. Keep the Zotero and Codex runtimes separate.
  */
 
 const fs = require("fs");
 const path = require("path");
 const AdmZip = require("adm-zip");
 
-const isDev = process.argv.includes("--dev");
 const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
 const version = manifest.version;
-const outputName = `zhutero-${version}.xpi`;
+const outputName = `zhoutero-${version}.xpi`;
 
 // Files to include
 const include = [
@@ -30,69 +26,75 @@ const include = [
   "content/prefs.js",
   "src/llm.js",
   "src/framework.js",
-  "src/storage.js",
+  "src/outline.js",
+  "src/pdf.js",
+  "src/sidebar.js",
+  "src/codexOutline.js",
+  "src/codex.js",
+  "src/annotationLinks.js",
   "src/noteStorage.js",
-  "src/userAnnotations.js",
-  "src/httpEndpoint.js",
-  "locale/en-US/zhutero.ftl",
-  "locale/zh-CN/zhutero.ftl",
+  "locale/en-US/zhoutero.ftl",
+  "locale/zh-CN/zhoutero.ftl",
 ];
 
-// Filter to existing files
-const files = include.filter((f) => {
-  if (fs.existsSync(f)) {
-    console.log(`  + ${f}`);
-    return true;
-  }
-  console.warn(`  ! Missing: ${f}`);
-  return false;
-});
-
-// Ensure build dir
 const buildDir = "build";
-if (!fs.existsSync(buildDir)) fs.mkdirSync(buildDir);
-const outputPath = path.resolve(buildDir, outputName);
+fs.mkdirSync(buildDir, { recursive: true });
 
-// Remove old xpi
-if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
-
-// Pack with adm-zip — preserves the project-relative directory structure
-// inside the archive, which is what Zotero expects from an .xpi.
-const zip = new AdmZip();
-for (const f of files) {
-  // entryName uses forward slashes so the archive is portable
-  // (Windows file paths get normalized).
-  const entryName = f.split(path.sep).join("/");
-  zip.addLocalFile(f, path.posix.dirname(entryName) === "." ? "" : path.posix.dirname(entryName));
-}
-zip.writeZip(outputPath);
-
-console.log(`\nBuilt: ${outputPath} (${(fs.statSync(outputPath).size / 1024).toFixed(1)} KB)`);
-
-if (isDev) {
-  const zoteroProfile = getZoteroProfileDir();
-  if (zoteroProfile) {
-    const extDir = path.join(zoteroProfile, "extensions");
-    if (!fs.existsSync(extDir)) fs.mkdirSync(extDir, { recursive: true });
-    const proxyPath = path.join(extDir, "zhutero@qinuoyang.com");
-    fs.writeFileSync(proxyPath, path.resolve("."));
-    console.log(`Dev proxy installed: ${proxyPath}`);
-    console.log("Restart Zotero to load the plugin.");
-  }
+function writeArchive(name, zip) {
+  const output = path.resolve(buildDir, name);
+  // Stable timestamps let a test report identify the exact package across rebuilds.
+  for (const entry of zip.getEntries()) entry.header.time = new Date(2020, 0, 1);
+  zip.writeZip(output);
+  fs.chmodSync(output, 0o644);
+  console.log(`Built ${output} (${(fs.statSync(output).size / 1024).toFixed(1)} KB)`);
 }
 
-function getZoteroProfileDir() {
-  const home = process.env.HOME || process.env.USERPROFILE;
-  const candidates = [
-    path.join(home, "Library", "Application Support", "Zotero", "Profiles"),
-    path.join(home, ".zotero", "zotero"),
-    path.join(home, "AppData", "Roaming", "Zotero", "Zotero", "Profiles"),
-  ];
-  for (const dir of candidates) {
-    if (fs.existsSync(dir)) {
-      const profiles = fs.readdirSync(dir).filter((d) => d.endsWith(".default") || d.includes(".default-"));
-      if (profiles.length > 0) return path.join(dir, profiles[0]);
-    }
-  }
-  return null;
+const plugin = JSON.parse(fs.readFileSync(".codex-plugin/plugin.json", "utf8"));
+if (version !== plugin.version || version !== require("./package.json").version) {
+  throw new Error("Version mismatch between Zotero, Codex and npm manifests");
 }
+const xpi = new AdmZip();
+for (const f of include) {
+  const dir = path.posix.dirname(f);
+  xpi.addLocalFile(f, dir === "." ? "" : dir);
+}
+const refs = "skills/zhutero-outline/references/";
+const spec = {
+  ...JSON.parse(fs.readFileSync(refs + "generation.json", "utf8")),
+  instructions: fs.readFileSync(refs + "reading.md", "utf8").trim(),
+};
+xpi.addFile("src/readingSpec.js", Buffer.from("var ZhouteroReadingSpec = " + JSON.stringify(spec) + ";\n"));
+writeArchive(outputName, xpi);
+
+const codex = new AdmZip();
+const directory = "plugins/" + plugin.name;
+const market = {
+  name: "zhoutero-local",
+  interface: { displayName: "Zhoutero" },
+  plugins: [{
+    name: plugin.name,
+    source: { source: "local", path: "./" + directory },
+    policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
+    category: plugin.interface.category,
+  }],
+};
+codex.addFile(".agents/plugins/marketplace.json", Buffer.from(JSON.stringify(market, null, 2) + "\n"));
+for (const file of [
+  ".codex-plugin/plugin.json",
+  "skills/zhutero-outline/SKILL.md",
+  "skills/zhutero-outline/agents/openai.yaml",
+  "skills/zhutero-outline/scripts/outline.py",
+  "skills/zhutero-outline/references/format.md",
+  refs + "reading.md",
+  refs + "generation.json",
+  "requirements.txt",
+]) {
+  codex.addLocalFile(file, path.posix.join(directory, path.posix.dirname(file)));
+}
+writeArchive(`zhoutero-codex-${version}.zip`, codex);
+
+const demo = new AdmZip();
+for (const file of ["sample.pdf", "sample.zhutero.json", "sample.draft.json"]) {
+  demo.addLocalFile("tests/fixtures/" + file);
+}
+writeArchive(`zhoutero-demo-${version}.zip`, demo);

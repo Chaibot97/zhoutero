@@ -1,0 +1,107 @@
+{
+  "args": [
+    "exec",
+    "--model",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "hooks",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "image_generation",
+    "-c",
+    "web_search=\"disabled\"",
+    "--json",
+    "--output-schema"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "zhTitle": {
+        "type": "string"
+      },
+      "enTitle": {
+        "type": "string"
+      },
+      "zhSummary": {
+        "type": "string"
+      },
+      "enSummary": {
+        "type": "string"
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "zhTitle": {
+              "type": "string"
+            },
+            "enTitle": {
+              "type": "string"
+            },
+            "zhSummary": {
+              "type": "string"
+            },
+            "enSummary": {
+              "type": "string"
+            },
+            "level": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            },
+            "anchor": {
+              "type": "string"
+            },
+            "support": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3
+            },
+            "core": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "zhTitle",
+            "enTitle",
+            "zhSummary",
+            "enSummary",
+            "level",
+            "anchor",
+            "support",
+            "core"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "zhTitle",
+      "enTitle",
+      "zhSummary",
+      "enSummary",
+      "nodes"
+    ],
+    "additionalProperties": false
+  }
+}

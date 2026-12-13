@@ -1,149 +1,84 @@
-# Zhutero 🐽
+# <img src="content/icon-64.png" alt="" width="40" align="absmiddle"> Zhoutero
 
-> [中文版 ↓](#中文)
+**在 Zotero 里读论文，点一下导读就能回到原文。** Zhoutero 调用本机的 Codex CLI，把研究问题、方法、关键证据和局限整理成中英双语大纲。导读保存在文献条目下，重开 PDF 就能接着读。
 
-AI-powered reading framework for [Zotero 7](https://www.zotero.org/) — turn any PDF or EPUB into an interactive, navigable outline that lives as a Zotero note, with your manual highlights auto-attached to the matching section.
+[下载 v1.6.2 安装包](https://github.com/Chaibot97/zhoutero/releases/download/v1.6.2/zhoutero-1.6.2.xpi) · [手动安装](#手动安装) · [Agent 安装提示词](#agent-安装提示词) · [使用与开发指南](docs/guide.md)
 
----
+## 演示 · Attention Is All You Need
 
-## What it does
+读到 Transformer 的注意力公式时，想弄清楚每个位置究竟从哪里取信息？点击左栏的 **「注意力怎样决定从每个位置读取多少信息？」**，右侧 PDF 就会跳到第 4 页的 §3.2.1，短暂标出作者解释计算过程的那句话。对照上方的图 2 和下方的公式 (1)，就能把文字、图和公式连起来读。
 
-- **Generate** a hierarchical reading framework (chapters → arguments → sub-points) for any PDF or EPUB attachment using Claude or GPT.
-- **Tree view** in Zotero's right sidebar. Click a node and the reader jumps to that section — by precise text rect for PDFs, by EPUB CFI for EPUBs.
-- **Auto-attach highlights**: any highlight you make in the PDF/EPUB reader is automatically attached to the matching framework node (using position for PDFs, CFI parsing for EPUBs). Right-click a highlight in the tree to delete it.
-- **Storage as a Zotero note**: the framework lives as a Zhutero-managed child note (visible HTML rendering + a hidden JSON block). Syncs natively with Zotero, no separate data file.
-- **Smart Regenerate**: when partial chapters fail (rate limits, parse errors), the button becomes "Retry Failed (N)" and only re-runs the failed ones. Your notes and highlights survive a regenerate.
-- **Import / Export JSON**: hand-craft frameworks externally and import them, or share frameworks across libraries.
+![Zotero 10 实机截图。左侧是中英双语原文顺序导读，右侧是 Attention Is All You Need 第 4 页，蓝色标出缩放点积注意力的计算步骤。](docs/images/attention-is-all-you-need.png)
 
-## Install
+<details>
+<summary>再看一个例子 · 为什么要除以键维度的平方根？</summary>
 
-Works on **macOS, Windows, and Linux** — anywhere Zotero 7 runs.
+切到中文，点击下一个节点。导读解释了缩放对点积方差的影响，右侧蓝色标记定位到论文中给出的解释。作者推测，点积过大可能让 softmax 进入梯度很小的区域。点击定位不会留下永久高亮。
 
-1. Download the latest `.xpi` from [Releases](https://github.com/chrisyangqn/zotero-zhutero/releases).
-2. In Zotero: **Tools → Add-ons → ⚙️ → Install Add-on From File…** → pick the `.xpi`.
-3. Restart Zotero.
+![中文导读与原文对照，定位到作者对 softmax 梯度的解释。](docs/images/attention-scaling.png)
 
-Auto-update is set up via `update.json`, so future versions will install on Zotero's normal update check.
+</details>
 
-## Setup
+截图来自 macOS 上的 Zotero 10.0.10 和 Zhoutero 1.6.2，载入此前用 Codex 生成的 32 节点导读。论文及图 2 出自 Vaswani 等人的 [Attention Is All You Need，arXiv v7](https://arxiv.org/abs/1706.03762v7)。
 
-1. **Tools → Add-ons → Zhutero → Preferences** (or **Edit → Preferences → Zhutero**)
-2. Pick a provider: **Anthropic** (Claude), **OpenAI** (GPT), or a custom OpenAI-compatible endpoint.
-3. Paste your API key.
-4. Pick a model (defaults to Claude Sonnet 4).
+## 手动安装
 
-## Usage
+适用于 **Zotero 10.0.x**，已在 macOS 版 10.0.10 测试。安装 XPI 不需要 Node.js、Python 或单独安装 Skill。
 
-1. Select any PDF or EPUB item in your library.
-2. The **Zhutero** tab appears in the right item pane (🐽 icon).
-3. Click **Generate** — for long EPUBs the LLM call is automatically split per chapter to stay under context / rate limits, and the framework is saved incrementally so a late failure never wipes out hours of work.
-4. The tree appears. Click any chapter or subsection to jump there in the reader.
-5. Highlight passages in the reader — they appear under the matching section in the tree, color-coded.
+1. 用有仓库访问权限的 GitHub 账号打开 [v1.6.2 发布页](https://github.com/Chaibot97/zhoutero/releases/tag/v1.6.2)，在 **Assets** 下载 `zhoutero-1.6.2.xpi`，保留原文件，无需解压。
+2. 在 Zotero 选择 **工具 → 插件 → 齿轮 → 从文件安装插件**（Tools → Plugins → Install Plugin From File…）。选中 XPI，确认 **Zhoutero 1.6.2** 的启用开关已打开。旧版 Zhoutero 可直接升级。
+3. 在 Zotero 打开一篇带文本层、挂在可编辑文献条目下的 PDF。展开左栏，点戴眼镜的猪鼻图标。也可以从右侧 **Zhoutero · 论文导读** 进入。
+4. 要生成新导读，请先确保本机 Codex CLI 已用 ChatGPT 账号登录。点击 **Codex 生成导读**，保持 PDF 打开。校验通过后，点击任一节点检查原文跳转。
 
-## Action bar
+**数据和额度**　生成时，插件把 PDF 提取文本交给 Codex，使用已有额度，无需额外 API Key。个人笔记和批注不会附加到提示词。当前使用 `gpt-6.3-astra`，推理强度为 `high`。如果找不到 CLI，可在 **Zotero 设置 → Zhoutero → Codex CLI 路径** 指定可执行文件的绝对路径。
 
-| Button | What it does |
-|---|---|
-| **Generate / Regenerate / Retry Failed (N)** | Run the LLM. The label adapts to current state. |
-| **Create Annotations** | (PDF only) Create gray highlight annotations on the PDF for every framework node. |
-| **Clean Annotations** | Remove all `[Zhutero]`-prefixed annotations from the PDF. |
-| **Export JSON** | Save the framework + your notes as a JSON file. |
-| **Import JSON** | Load a framework from a JSON file (replaces the current one). |
+**先试读，不调用模型**　下载并解压[双页练习样例](https://github.com/Chaibot97/zhoutero/releases/download/v1.6.2/zhoutero-demo-1.6.2.zip)，把 `sample.pdf` 添加为测试条目的附件。打开 PDF，选择 **更多 → 导入 JSON**，载入同包的 `sample.zhutero.json`。练习包使用一篇虚构的短文，共 4 个节点。要复现上方的阅读场景，请下载 [Transformer 论文 v7](https://arxiv.org/pdf/1706.03762v7)，再用第 4 步生成导读。
 
-## Build from source
+## Agent 安装提示词
 
-Cross-platform — uses [`adm-zip`](https://www.npmjs.com/package/adm-zip) so it doesn't need a system `zip` binary.
+将下面整段复制给能操作本机的 Codex 或其他 Agent。这段提示词只要求安装和验证，不要求发起论文分析。
 
-```bash
-npm install      # adm-zip + esbuild
-node build.js    # produces build/zhutero-VERSION.xpi
+```text
+请在我的日常 Zotero 中安装或升级并启用 Zhoutero 1.6.2。
+
+1. 检查本机 Zotero 版本和日常使用的配置。要求 Zotero 10.0.x。
+   如果已启用相同版本，核验后跳过重复安装。发现更新版本时不要降级。
+2. 用已登录且有权限的 GitHub 账号，从私人仓库 Chaibot97/zhoutero 下载指定版本。
+   可以在新建的临时目录中执行
+   gh release download v1.6.2 -R Chaibot97/zhoutero -p zhoutero-1.6.2.xpi
+   核对 XPI 中 manifest.json 的插件 ID 为 zhoutero@local.mentat，版本为 1.6.2。
+   文件 SHA-256 应为 1132e4568d46974ebab6a2cef789af3792721d934324510244d8897f87553bd7。
+   如无仓库权限、版本不兼容或校验失败，请停止并说明原因。
+3. 通过 Zotero 的插件管理器从文件安装 XPI，按要求完成安装确认并启用。
+   保留已有的导读位置、笔记、星标和 PDF 批注。不要重新生成或替换导读。
+4. 在插件管理器核实版本与启用状态。检查阅读器里能否看到 Zhoutero 入口。
+   检查 Codex CLI 是否可用，能否通过 codex login status 确认已用 ChatGPT 登录。
+   不要读取或输出密钥，不修改全局模型配置，不调用模型。
+5. 请分别报告安装版本、启用状态、阅读器入口和 CLI 登录状态。
+   若需我亲自登录，请说明具体步骤，未验证的项目不要标为通过。
 ```
 
-Works the same on macOS, Windows (PowerShell or cmd), and Linux. To install the dev build, drop the produced `.xpi` into Zotero via Install From File.
+## 阅读时怎么用
 
-## Stack
+| 想做什么 | 在导读中操作 |
+| --- | --- |
+| 快速看懂主张和证据 | 选 **语义顺序**，按论证关系展开。点击页码旁的 ☆ / ★ 可以调整重点 |
+| 跟着 PDF 逐段读 | 选 **原文顺序**，按物理页和页内引文位置排序。无法唯一定位的节点单列在末尾 |
+| 只用左栏 | 在 **工具 → 导读位置** 选 **仅左栏**。没有导读时点 **更多**。也可在 Zotero 设置里切回右栏或双栏 |
+| 对照术语和原文 | 切换 **中 / 英 / 中英**，在 **工具** 里打开 **显示引文** 或 **跟随页码** |
+| 边生成边批注 | 继续在 PDF 中批注，保存导读时自动合并。若导读本身也有修改，可核对后再次确认，或导出暂存结果 |
 
-- Vanilla JS, no framework. Loaded via `Services.scriptloader.loadSubScript` from `bootstrap.js`.
-- Storage: a Zotero note per item, with a hidden `<div data-zhutero-framework>` JSON block.
-- LLM: Anthropic Messages API or OpenAI Chat Completions API.
-- EPUB parsing: Zotero's built-in `chrome://zotero/content/EPUB.mjs`.
-- PDF text extraction + char-level positions: `Zotero.PDFWorker._query("getFullText", …)`.
-
-## Credits
-
-Pig-nose icon: [Twemoji](https://github.com/jdecked/twemoji) by Twitter, licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
----
-
-# 中文
-
-[English ↑](#zhutero-)
-
-为 [Zotero 7](https://www.zotero.org/) 提供 AI 驱动的阅读框架插件 —— 把 PDF 或 EPUB 自动转成一份可交互、可跳转的层级大纲，作为 Zotero note 存储；你在原文里手动加的 highlight 会自动归到对应章节。
-
-## 它做什么
-
-- **Generate（生成）** — 用 Claude 或 GPT 给任意 PDF / EPUB 生成层级阅读框架（章节 → 论点 → 子要点）。
-- **Tree view** 在 Zotero 右侧边栏。点节点跳转到对应位置 —— PDF 用精确文字坐标，EPUB 用 CFI。
-- **自动归集 highlight**：你在 PDF/EPUB reader 里手动画的高亮，会按位置（PDF）或 CFI 解析（EPUB）自动挂到对应的 framework 节点下。在 tree 里**右键** highlight 可以直接删除。
-- **存储即 note**：framework 存为一个 Zhutero 管理的子 note（人类可读的 HTML + 隐藏的 JSON 块）。原生跟随 Zotero 同步，不需要额外的本地数据文件。
-- **智能 Regenerate**：当部分章节失败（rate limit、解析错误等），按钮变成 "Retry Failed (N)"，只重跑失败的章节。你已加的 notes 和 highlights 会被保留。
-- **Import / Export JSON**：可以在外部手工编辑 framework 再导入，或在不同 library 间分享。
-
-## 安装
-
-支持 **macOS、Windows 和 Linux** —— Zotero 7 能跑的平台都可以。
-
-1. 从 [Releases](https://github.com/chrisyangqn/zotero-zhutero/releases) 下载最新 `.xpi`。
-2. Zotero 里：**Tools → Add-ons → ⚙️ → Install Add-on From File…** → 选 `.xpi`。
-3. 重启 Zotero。
-
-通过 `update.json` 配置了自动更新，之后 Zotero 的正常更新检查会自动安装新版本。
-
-## 配置
-
-1. **Tools → Add-ons → Zhutero → Preferences**（或 **Edit → Preferences → Zhutero**）
-2. 选一个 provider：**Anthropic**（Claude）、**OpenAI**（GPT），或自定义 OpenAI 兼容 endpoint。
-3. 填入 API key。
-4. 选模型（默认 Claude Sonnet 4）。
-
-## 使用
-
-1. 在 Library 里选任意 PDF 或 EPUB item。
-2. 右侧 item pane 会出现 **Zhutero** tab（🐽 图标）。
-3. 点 **Generate** —— 对长 EPUB 会自动按章节拆分调用，避免超 context / rate limit；并且每生成完一章就增量存一次，避免最后失败损失整个跑过的内容。
-4. Tree 显示出来后，点任何章节或子节就能跳到 reader 对应位置。
-5. 在 reader 里画 highlight —— 会自动按颜色出现在 tree 对应章节下。
-
-## 操作栏
-
-| 按钮 | 作用 |
-|---|---|
-| **Generate / Regenerate / Retry Failed (N)** | 跑 LLM。按钮文字根据当前状态变化。 |
-| **Create Annotations** | （仅 PDF）为 framework 每个节点在 PDF 上创建灰色高亮注释。 |
-| **Clean Annotations** | 删除 PDF 上所有 `[Zhutero]` 前缀的注释。 |
-| **Export JSON** | 把 framework + 笔记导出为 JSON 文件。 |
-| **Import JSON** | 从 JSON 文件加载 framework（覆盖当前）。 |
+重新生成前建议先在 **工具 → 导出 JSON** 备份。只有页码和主引文能唯一对应时，手动星标和节点笔记才会迁移。引文能定位只说明找到了原文，重要判断仍需结合上下文核对。
 
 ## 从源码构建
 
-跨平台 —— 用 [`adm-zip`](https://www.npmjs.com/package/adm-zip) 纯 Node 打包，不依赖系统 `zip` 命令。
+在仓库根目录使用 Node.js 22 和 npm 执行以下命令，生成的安装包位于 `build/zhoutero-1.6.2.xpi`。
 
-```bash
-npm install      # adm-zip + esbuild
-node build.js    # 生成 build/zhutero-VERSION.xpi
+```sh
+npm ci --ignore-scripts
+npm run build
 ```
 
-macOS、Windows（PowerShell 或 cmd）、Linux 都可以一样跑。装方法和 release 版本一样：Install Add-on From File 选生成的 `.xpi`。
+[使用与开发指南](docs/guide.md) 包含故障排查、独立 Codex Skill 安装和测试命令。[开发与验收记录](DEVELOPMENT_PLAN.md) 汇总了 Zotero 实机测试。
 
-## 技术栈
-
-- 原生 JS，无框架。`bootstrap.js` 通过 `Services.scriptloader.loadSubScript` 加载各模块。
-- 存储：每个 item 一个 Zotero note，里面带隐藏 `<div data-zhutero-framework>` JSON 块。
-- LLM：Anthropic Messages API 或 OpenAI Chat Completions API。
-- EPUB 解析：Zotero 自带的 `chrome://zotero/content/EPUB.mjs`。
-- PDF 文字提取 + 字符级坐标：`Zotero.PDFWorker._query("getFullText", …)`。
-
-## 致谢
-
-🐽 图标来自 [Twemoji](https://github.com/jdecked/twemoji)，Twitter 出品，[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) 协议。
+Zhoutero 基于 [Zhutero v1.0.6.17](https://github.com/chrisyangqn/zotero-zhutero/tree/v1.0.6.17) 开发，使用独立插件 ID。图标改编自 [Twemoji](https://github.com/jdecked/twemoji) 的猪鼻图标，增加了圆框眼镜，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。

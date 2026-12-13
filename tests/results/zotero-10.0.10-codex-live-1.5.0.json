@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          2,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ]
+      ],
+      "generated": true,
+      "sourceOrder": [
+        [
+          "n1",
+          1,
+          105
+        ],
+        [
+          "n2",
+          2,
+          48
+        ],
+        [
+          "n3",
+          2,
+          94
+        ]
+      ],
+      "stars": 1,
+      "imported": 3,
+      "exact": 3,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 0
+  },
+  "picker": "unmodified XPI, direct Codex CLI, no manual import",
+  "releaseXpiSHA256": "682af922ab1f09fdd7bbfceaec08a493fb81d635b3957f147980b3399cdfc4cb"
+}

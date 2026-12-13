@@ -5,7 +5,7 @@ var Zhutero_Preferences = {
   init() {
     const prefs = Components.classes["@mozilla.org/preferences-service;1"]
       .getService(Components.interfaces.nsIPrefBranch);
-    const PREFIX = "extensions.zhutero.";
+    const PREFIX = "extensions.zhoutero.";
 
     const providerEl = document.getElementById("zhutero-provider");
     const baseurlEl = document.getElementById("zhutero-baseurl");
@@ -24,6 +24,10 @@ var Zhutero_Preferences = {
       statusEl.hidden = false;
       setTimeout(() => { statusEl.hidden = true; }, 1500);
     }
+
+    const cli = document.getElementById("zhoutero-cli");
+    cli.value = getPref("codexPath");
+    cli.addEventListener("change", () => setPref("codexPath", cli.value.trim()));
 
     // Load current values
     providerEl.value = getPref("provider") || "anthropic";

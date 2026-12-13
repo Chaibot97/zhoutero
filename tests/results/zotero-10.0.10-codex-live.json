@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "1706.03762v7.pdf",
+      "clicks": [
+        [
+          "n1",
+          2,
+          "quote"
+        ],
+        [
+          "n2",
+          2,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          3,
+          "quote"
+        ],
+        [
+          "n5",
+          3,
+          "quote"
+        ],
+        [
+          "n6",
+          4,
+          "quote"
+        ],
+        [
+          "n7",
+          5,
+          "quote"
+        ],
+        [
+          "n8",
+          5,
+          "quote"
+        ],
+        [
+          "n9",
+          5,
+          "quote"
+        ],
+        [
+          "n10",
+          6,
+          "quote"
+        ],
+        [
+          "n11",
+          6,
+          "quote"
+        ],
+        [
+          "n12",
+          7,
+          "quote"
+        ],
+        [
+          "n13",
+          7,
+          "quote"
+        ],
+        [
+          "n14",
+          7,
+          "quote"
+        ],
+        [
+          "n15",
+          7,
+          "quote"
+        ],
+        [
+          "n16",
+          8,
+          "quote"
+        ],
+        [
+          "n17",
+          8,
+          "quote"
+        ],
+        [
+          "n18",
+          8,
+          "quote"
+        ],
+        [
+          "n19",
+          8,
+          "quote"
+        ],
+        [
+          "n20",
+          8,
+          "quote"
+        ],
+        [
+          "n21",
+          9,
+          "quote"
+        ],
+        [
+          "n22",
+          9,
+          "quote"
+        ],
+        [
+          "n23",
+          9,
+          "quote"
+        ],
+        [
+          "n24",
+          9,
+          "quote"
+        ],
+        [
+          "n25",
+          10,
+          "quote"
+        ],
+        [
+          "n26",
+          10,
+          "quote"
+        ],
+        [
+          "n27",
+          13,
+          "quote"
+        ],
+        [
+          "n28",
+          14,
+          "quote"
+        ]
+      ],
+      "generated": true,
+      "imported": 28,
+      "exact": 28,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 0
+  },
+  "picker": "unmodified XPI, direct Codex CLI, no manual import",
+  "releaseXpiSHA256": "29250d4d43fdd522bb0b6c872ac73288faa0fe80ed784151ab5f1ff74d99c969"
+}

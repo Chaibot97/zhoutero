@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          1,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          2,
+          "quote"
+        ]
+      ],
+      "wrongPDFBlocked": true,
+      "imported": 4,
+      "exact": 4,
+      "citations": true,
+      "note": true,
+      "follow": true,
+      "protected": true,
+      "jumpAfterCleaning": true,
+      "pageFallback": true,
+      "restored": true,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 1
+  },
+  "picker": "preset path in temporary copy",
+  "releaseXpiSHA256": "29250d4d43fdd522bb0b6c872ac73288faa0fe80ed784151ab5f1ff74d99c969"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "zhoutero",
+  "version": "1.6.2",
+  "description": "从本地 PDF 生成可导入 Zhoutero 与 Zhutero 的双语导读，校验原文和物理页码。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Zhoutero",
+    "shortDescription": "双语论文导读与 PDF 原文定位",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "使用 $zhutero-outline 为这篇 PDF 生成双语导读并校验引文。"
+    ]
+  }
+}

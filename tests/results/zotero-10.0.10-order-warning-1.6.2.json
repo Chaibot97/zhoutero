@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          1,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          2,
+          "quote"
+        ]
+      ],
+      "leftOnlyAtOpen": true,
+      "wrongPDFBlocked": true,
+      "imported": 4,
+      "exact": 4,
+      "languageAndFold": true,
+      "leftLayout": {
+        "css": true,
+        "left": [
+          239,
+          482,
+          239,
+          482,
+          "absolute"
+        ],
+        "parent": [
+          239,
+          482,
+          239,
+          482,
+          "relative"
+        ],
+        "reading": [
+          221,
+          33,
+          221,
+          33,
+          "static"
+        ],
+        "content": [
+          221,
+          215,
+          221,
+          1086,
+          "static"
+        ],
+        "native": [
+          239,
+          40,
+          239,
+          40,
+          "static"
+        ]
+      },
+      "nativeTabs": true,
+      "glassesLogo": true,
+      "sidebarModes": true,
+      "orderStatusHidden": true,
+      "orderSwitch": true,
+      "starSynced": true,
+      "citations": true,
+      "note": true,
+      "follow": true,
+      "samePageLinks": true,
+      "clearedInReader": true,
+      "protected": true,
+      "jumpAfterCleaning": true,
+      "orderWarningVisible": true,
+      "shuffledAndUnresolved": true,
+      "pageFallback": true,
+      "restored": true,
+      "starPersisted": true,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 1
+  },
+  "picker": "preset path in temporary copy",
+  "releaseXpiSHA256": "1132e4568d46974ebab6a2cef789af3792721d934324510244d8897f87553bd7"
+}

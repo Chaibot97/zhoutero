@@ -1,0 +1,130 @@
+{
+  "title": "深度残差学习 | Deep Residual Learning for Image Recognition",
+  "thesis": "残差连接改善了深层网络的优化。ImageNet 上增加深度带来了精度收益，CIFAR-10 上的千层实验也显示出泛化的限制。\nEN: Residual shortcuts facilitate optimization in deep networks. ImageNet accuracy benefited from depth, while the thousand-layer CIFAR-10 experiment exposed limits to generalization.",
+  "sourceMD5": "8a28f319b812178591ef5e7c476c27db",
+  "children": [
+    {
+      "label": "深度与训练难度 | Depth and training difficulty",
+      "type": "chapter",
+      "summary": "更深的网络往往更难训练。作者让若干层学习相对输入的改变量，以缓解优化困难。\nEN: Training gets harder with depth. The proposed layers learn changes relative to their inputs to ease optimization.",
+      "evidence": {
+        "paragraph": "p1.5",
+        "start": 0,
+        "stop": 334,
+        "sha256": "63a5e9b51e49fba1bbc46d949994413e190553d30efd67b1915b880226af6cf1"
+      },
+      "children": [
+        {
+          "label": "残差映射 | Residual mapping",
+          "type": "argument",
+          "summary": "输入输出同维时，把目标 H(x) 拆成输入 x 和需要学习的差值 F(x)。两种参数化可以表示同一个目标，却可能有不同的优化难度。\nEN: For matching dimensions, the block learns F(x) = H(x) − x and adds x back. The same mapping can have different optimization behavior under the two parameterizations.",
+          "evidence": {
+            "paragraph": "p3.4",
+            "start": 462,
+            "stop": 791,
+            "sha256": "38cf19853f786056d72f66c613ff444cb56bc604ac019ad85b40bf0ad13a5a34"
+          },
+          "children": []
+        },
+        {
+          "label": "捷径如何连接 | Shortcut design",
+          "type": "argument",
+          "summary": "输入和输出尺寸相同时可直接传递输入。尺寸增加的位置需要额外处理。\nEN: Equal dimensions allow an identity shortcut. A change in dimensions requires a separate design choice.",
+          "evidence": {
+            "paragraph": "p4.109",
+            "start": 161,
+            "stop": 390,
+            "sha256": "ce50c7571bd8b9db7a4f555e3016a876ce120a40a09857178bc36e5249e9ae14"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "如何控制参数量 | Controlling parameter count",
+      "type": "chapter",
+      "summary": "图 4 对比 18 层和 34 层的普通与残差网络。这里的残差版本没有额外参数，便于观察连接方式的影响。\nEN: Figure 4 compares plain and residual models at 18 and 34 layers. The residual models add no parameters in this comparison.",
+      "evidence": {
+        "paragraph": "p5.92",
+        "start": 0,
+        "stop": 303,
+        "sha256": "8b18d192417ef05c5f526f822bffe2075718f6755ee5208eb3f7703c1ec363b2"
+      },
+      "children": [
+        {
+          "label": "观察训练误差 | Inspecting training error",
+          "type": "argument",
+          "summary": "普通网络从 18 层加到 34 层后，训练误差全程更高，说明困难已出现在拟合训练集这一步。\nEN: The plain 34-layer network had higher training error throughout. The problem already appears when fitting the training set.",
+          "evidence": {
+            "paragraph": "p5.95",
+            "start": 0,
+            "stop": 189,
+            "sha256": "76406c15f5fe3ed6c56d3edf30d55402c8eaedd0f3119cf350a6b3404362c43c"
+          },
+          "children": []
+        },
+        {
+          "label": "深度收益反转 | Depth becomes useful",
+          "type": "argument",
+          "summary": "加入残差连接后，34 层模型的表现优于 18 层模型。作者报告二者相差约 2.8 个百分点。\nEN: With residual shortcuts, the 34-layer model beat the 18-layer model by about 2.8 percentage points in the authors’ comparison.",
+          "evidence": {
+            "paragraph": "p5.99",
+            "start": 515,
+            "stop": 640,
+            "sha256": "5fc7a72b862f59ecdc2de3cba75a23e71cda47c86b75d5b5e380601842a9d796"
+          },
+          "children": []
+        },
+        {
+          "label": "区分单模型和集成 | Single model and ensemble",
+          "type": "argument",
+          "summary": "152 层单模型在 ImageNet 验证集的 top-5 错误率为 4.49%。六模型集成的 3.57% 来自测试集，两个数字对应不同评测条件。\nEN: The 152-layer model recorded 4.49% top-5 error on ImageNet validation. The six-model ensemble’s 3.57% was on the test set, so these are different evaluations.",
+          "evidence": {
+            "paragraph": "p7.2",
+            "start": 183,
+            "stop": 511,
+            "sha256": "58b0ec507dce7d246e13b955c3fd21f5223c254cf67cf4f933458a947e2ff407"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "千层网络的局限 | Limits of depth",
+      "type": "chapter",
+      "summary": "在 CIFAR-10 上，1202 层模型的测试误差为 7.93%，表现弱于 110 层模型。训练成功并不保证继续加深就能改善泛化。\nEN: The 1,202-layer CIFAR-10 model reached 7.93% test error and trailed the 110-layer model. Successful optimization alone does not guarantee gains from depth.",
+      "evidence": {
+        "paragraph": "p8.43",
+        "start": 303,
+        "stop": 515,
+        "sha256": "c5ee439365cd0aba41b5a8ba7047e3fd3a78a2df7031af89a746878ccd1e8319"
+      },
+      "children": []
+    },
+    {
+      "label": "迁移到目标检测 | Transfer to detection",
+      "type": "chapter",
+      "summary": "作者固定 Faster R-CNN 的实现，将特征提取网络从 VGG-16 换成 ResNet-101，检验分类外的迁移收益。\nEN: The detection experiment holds the Faster R-CNN implementation fixed and swaps VGG-16 for ResNet-101 to test transfer.",
+      "evidence": {
+        "paragraph": "p8.51",
+        "start": 181,
+        "stop": 397,
+        "sha256": "500c9f55b52bc021affe1e8b1c5d09e9890c89b893163a51b12af3d3b63d8a0b"
+      },
+      "children": [
+        {
+          "label": "迁移训练顺序 | Transfer procedure",
+          "type": "argument",
+          "summary": "检测模型先从 ImageNet 分类权重初始化，再用目标检测数据微调。\nEN: ImageNet classification weights initialize the detector before fine-tuning on detection data.",
+          "evidence": {
+            "paragraph": "p10.2",
+            "start": 98,
+            "stop": 211,
+            "sha256": "4ae3627dd9a7338d3cf923233009df5cd8bfaea6682da28d66a2191ebf63cdde"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}
