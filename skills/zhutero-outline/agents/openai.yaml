@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zhoutero 双语论文导读"
+  short_description: "从本地 PDF 生成带物理页码和原文证据的中英双语 Zotero 导读"
+  default_prompt: "用 $zhutero-outline 为这篇 PDF 生成中英双语导读，并校验各节点的原文定位。"

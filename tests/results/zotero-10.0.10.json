@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          1,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          2,
+          "quote"
+        ]
+      ],
+      "wrongPDFBlocked": true,
+      "imported": 4,
+      "exact": 4,
+      "citations": true,
+      "note": true,
+      "follow": true,
+      "protected": true,
+      "jumpAfterCleaning": true,
+      "reopened": true
+    },
+    {
+      "pdf": "1412.6980v9.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          2,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          2,
+          "quote"
+        ],
+        [
+          "n5",
+          4,
+          "quote"
+        ],
+        [
+          "n6",
+          5,
+          "quote"
+        ],
+        [
+          "n7",
+          6,
+          "quote"
+        ],
+        [
+          "n8",
+          8,
+          "quote"
+        ],
+        [
+          "n9",
+          8,
+          "quote"
+        ],
+        [
+          "n10",
+          9,
+          "quote"
+        ]
+      ],
+      "imported": 10,
+      "exact": 10
+    },
+    {
+      "pdf": "1512.03385v1.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          3,
+          "quote"
+        ],
+        [
+          "n3",
+          4,
+          "quote"
+        ],
+        [
+          "n4",
+          5,
+          "quote"
+        ],
+        [
+          "n5",
+          5,
+          "quote"
+        ],
+        [
+          "n6",
+          5,
+          "quote"
+        ],
+        [
+          "n7",
+          7,
+          "quote"
+        ],
+        [
+          "n8",
+          8,
+          "quote"
+        ],
+        [
+          "n9",
+          8,
+          "quote"
+        ],
+        [
+          "n10",
+          10,
+          "quote"
+        ]
+      ],
+      "imported": 10,
+      "exact": 10
+    },
+    {
+      "pdf": "1706.03762v7.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          2,
+          "quote"
+        ],
+        [
+          "n3",
+          3,
+          "quote"
+        ],
+        [
+          "n4",
+          4,
+          "quote"
+        ],
+        [
+          "n5",
+          5,
+          "quote"
+        ],
+        [
+          "n6",
+          6,
+          "quote"
+        ],
+        [
+          "n7",
+          6,
+          "quote"
+        ],
+        [
+          "n8",
+          8,
+          "quote"
+        ],
+        [
+          "n9",
+          9,
+          "quote"
+        ],
+        [
+          "n10",
+          10,
+          "quote"
+        ]
+      ],
+      "imported": 10,
+      "exact": 10
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 4,
+    "activeAnnotations": 1
+  },
+  "picker": "unmodified XPI, paste import",
+  "releaseXpiSHA256": "88e4ef10a09892cfbd0876a77e8fc5f963dcd95cf54c7b6c01166066152e81d8"
+}

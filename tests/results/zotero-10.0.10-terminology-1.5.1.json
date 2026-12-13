@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "terminology.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          1,
+          "quote"
+        ],
+        [
+          "n3",
+          1,
+          "quote"
+        ],
+        [
+          "n4",
+          1,
+          "quote"
+        ]
+      ],
+      "generated": true,
+      "sourceOrder": [
+        [
+          "n1",
+          1,
+          28
+        ],
+        [
+          "n2",
+          1,
+          164
+        ],
+        [
+          "n3",
+          1,
+          235
+        ],
+        [
+          "n4",
+          1,
+          409
+        ]
+      ],
+      "stars": 1,
+      "imported": 4,
+      "exact": 4,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 0
+  },
+  "picker": "unmodified XPI, direct Codex CLI, no manual import",
+  "releaseXpiSHA256": "0d6e1c0e331a7396ac95b2fa65fe8a15bbd2b17e857c3292f26d77c82d15726f"
+}

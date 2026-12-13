@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [],
+      "cancelled": true,
+      "accountGuard": true,
+      "codexCore": true,
+      "confirmedBeforeRun": true,
+      "badEvidenceBlocked": true,
+      "badSupportBlocked": true,
+      "failureProtected": true,
+      "kept": true,
+      "annotationMerge": true,
+      "replaced": true,
+      "newerEditProtected": true,
+      "reuseAfterConflict": true,
+      "rightOnlyAfterRestart": true,
+      "recoveredAfterRestart": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 0
+  },
+  "picker": "unmodified XPI, simulated CLI, no manual import",
+  "releaseXpiSHA256": "ac4031fcadc1a20a318fe893cba81d036a03a345809990d23b437905df885e61"
+}

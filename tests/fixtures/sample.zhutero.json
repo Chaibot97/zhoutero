@@ -1,0 +1,74 @@
+{
+  "title": "重读与记忆 | Rereading and recall",
+  "thesis": "同样的阅读时间里，能回头看原文的人会记住更多细节吗？在这个小样本示例中，允许重读的一组平均多回忆出两个细节。研究没有测量这种差异能维持多久。\nEN: With the same reading time, do people remember more if they can look back? In this small illustrative study, the group allowed to reread recalled two more details on average. The study did not measure how long the difference lasted.",
+  "sourceMD5": "0a0f8f48fa0880ed067b72e24f0a59f7",
+  "children": [
+    {
+      "id": "n1",
+      "label": "回头看能帮助回忆吗？ | Does rereading help recall?",
+      "type": "chapter",
+      "page": 1,
+      "summary": "作者想知道，允许读者再读一遍，能否让他们记住更多内容。\nEN: The authors ask whether readers remember more when they can read a passage again.",
+      "quotes": [
+        {
+          "page": 1,
+          "text": "Does a second reading help recall?",
+          "type": "heading"
+        }
+      ],
+      "children": [
+        {
+          "id": "n2",
+          "label": "时间相同，只有一组能回头看 | Equal time, different access to the text",
+          "type": "argument",
+          "page": 1,
+          "summary": "两组读同一段文字，时间也一样。只有第二组可以回头看原文。\nEN: Both groups had the same passage and time budget. Only the second group could look back.",
+          "quotes": [
+            {
+              "page": 1,
+              "text": "Only the second group was allowed to revisit the text.",
+              "type": "content"
+            },
+            {
+              "page": 1,
+              "text": "Two groups read the same passage under a fixed time budget.",
+              "type": "content"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "label": "第二组平均多记住两个细节 | Two more details on average",
+      "type": "chapter",
+      "page": 2,
+      "summary": "按回忆出的细节数量比较，第二组平均比第一组多说出两个。\nEN: The second group recalled an average of two more details than the first.",
+      "quotes": [
+        {
+          "page": 2,
+          "text": "The second group recalled two more details on average.",
+          "type": "content"
+        }
+      ],
+      "children": [
+        {
+          "id": "n4",
+          "label": "这种差异能保持多久？ | How long does the difference last?",
+          "type": "argument",
+          "page": 2,
+          "summary": "这次测试的样本很小，也没有测长期记忆，因而无法判断差异能持续多久。\nEN: The sample was small and long-term retention was not measured, so the duration of the difference is unknown.",
+          "quotes": [
+            {
+              "page": 2,
+              "text": "The sample was small and long-term retention was not measured.",
+              "type": "content"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

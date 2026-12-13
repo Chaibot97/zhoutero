@@ -14,7 +14,6 @@
 /* globals Zotero */
 
 const FRAMEWORK_MARKER_ATTR = "data-zhutero-framework";
-const NOTE_TITLE_PREFIX = "[Zhutero] ";
 
 /**
  * Resolve to the parent regular item for any given input item.
@@ -42,7 +41,7 @@ function findFrameworkNote(item) {
   for (const nid of noteIDs) {
     const note = Zotero.Items.get(nid);
     const html = note.getNote() || "";
-    if (html.includes(FRAMEWORK_MARKER_ATTR)) return note;
+    if (/<div\b[^>]*\sdata-zhutero-framework\s*=\s*['"]1['"][^>]*>/i.test(html)) return note;
   }
   return null;
 }
@@ -130,29 +129,26 @@ function escHTML(s) {
 }
 
 /**
- * Build the human-readable HTML body for a framework. The hidden JSON
- * block is appended separately by saveFramework.
+ * Keep human-readable notes and the hidden payload inside the same schema wrapper.
  */
-function renderFrameworkHTML(framework) {
+function renderFrameworkHTML(framework, hidden) {
   const parts = [];
   parts.push(`<div data-schema-version="9">`);
+  // The first heading gives each managed note a distinct title in Zotero.
+  const titleText = framework.title || "论文导读";
+  parts.push(`<h1>[Zhoutero] ${escHTML(titleText)}</h1>`);
   parts.push(
     `<p style="background:#fef3c7;padding:8px 12px;border-left:3px solid #f59e0b;color:#78350f;font-size:12px;border-radius:3px;">` +
-    `📚 <strong>Zhutero Framework</strong> — managed automatically. Direct edits will be overwritten.` +
+    `<strong>Zhoutero · 论文导读</strong>　请在导读侧栏编辑笔记。直接编辑这里的内容会在下次保存时被覆盖。` +
     `</p>`
   );
-  // Zotero derives note titles from the first text content. Prefix with
-  // "[Zhutero]" so the note is easy to recognize in the items list.
-  const titleText = framework.title
-    ? `[Zhutero] ${framework.title}`
-    : `[Zhutero] Reading Framework`;
-  parts.push(`<h1>${escHTML(titleText)}</h1>`);
   if (framework.thesis) parts.push(`<p><em>${escHTML(framework.thesis)}</em></p>`);
 
   function nodeHTML(node, depth) {
     const tag = depth === 0 ? "h2" : depth === 1 ? "h3" : depth === 2 ? "h4" : "h5";
     const lines = [];
-    const pageStr = node.page != null ? ` <span style="color:#6b7280;font-weight:normal;">(p.${escHTML(node.page)})</span>` : "";
+    const star = (node.starred ?? node.core) ? "★ " : "";
+    const pageStr = node.page != null ? ` <span style="color:#6b7280;font-weight:normal;">${star}(p.${escHTML(node.page)})</span>` : "";
     lines.push(`<${tag}>${escHTML(node.label || "")}${pageStr}</${tag}>`);
     if (node.summary) lines.push(`<p>${escHTML(node.summary)}</p>`);
     if (node.quotes?.length) {
@@ -187,7 +183,7 @@ function renderFrameworkHTML(framework) {
     for (const child of framework.children) parts.push(nodeHTML(child, 0));
   }
 
-  parts.push(`</div>`);
+  parts.push(hidden, "</div>");
   return parts.join("\n");
 }
 
@@ -195,19 +191,29 @@ function renderFrameworkHTML(framework) {
  * Save framework to the parent item's Zhutero note. Creates the note if
  * it doesn't exist; otherwise overwrites its content.
  */
-async function saveFrameworkToNote(item, framework) {
-  const parent = getParentItem(item);
-  if (!parent) throw new Error("Cannot save framework: no parent item");
+function frameworkHTML(framework) {
 
-  const visible = renderFrameworkHTML(framework);
   // Hidden JSON block — escape to avoid breaking the HTML
-  const jsonStr = JSON.stringify({ ...framework, updatedAt: new Date().toISOString() });
+  const jsonStr = JSON.stringify(framework);
   const hidden =
     `<div ${FRAMEWORK_MARKER_ATTR}="1" style="display:none;font-family:monospace;font-size:9px;color:#9ca3af;">` +
     escHTML(jsonStr) +
     `</div>`;
 
-  const fullHTML = visible + "\n" + hidden;
+  // Keep the machine-readable data within Zotero's single schema wrapper.
+  return renderFrameworkHTML(framework, hidden);
+}
+
+// Never rebuild an edited free-form note in the background.
+function managedHTML(html, fw) {
+  const content = frameworkHTML(fw);
+  return html === content || html === '<div class="zotero-note znv1">' + content + '</div>';
+}
+
+async function saveFrameworkToNote(item, framework) {
+  const parent = getParentItem(item);
+  if (!parent) throw new Error("Cannot save framework: no parent item");
+  const fullHTML = frameworkHTML({ ...framework, updatedAt: new Date().toISOString() });
 
   let note = findFrameworkNote(item);
   if (note) {
@@ -219,46 +225,10 @@ async function saveFrameworkToNote(item, framework) {
     note.parentID = parent.id;
     note.libraryID = parent.libraryID;
     note.setNote(fullHTML);
-    // Note: Zotero notes don't have a "title" field — the title is auto-
-    // derived from the first heading/line of HTML. We render the framework
-    // title as the leading <h1>, so the note will show as "[Zhutero] {title}"-ish.
     await note.saveTx();
     Zotero.debug(`[Zhutero/Note] Created new note ${note.key}`);
   }
   return note;
-}
-
-/**
- * Migrate framework data from the old zhutero-data.json store into a note,
- * if the note doesn't yet exist. Returns the loaded framework or null.
- */
-async function migrateFromLegacyStorage(item, legacyStorage) {
-  const existing = findFrameworkNote(item);
-  if (existing) return null; // already migrated
-
-  if (typeof getFramework !== "function") return null;
-  const legacy = await legacyStorage.getFramework(item.key);
-  if (!legacy) return null;
-
-  Zotero.debug(`[Zhutero/Note] Migrating legacy framework for item ${item.key} into note`);
-
-  // Pull legacy per-node notes into the framework
-  let legacyNotes = [];
-  try { legacyNotes = await legacyStorage.getNotes(item.key); } catch (e) {}
-  if (legacyNotes.length) {
-    const byId = new Map(legacyNotes.map(n => [n.node_id, n.content]));
-    function applyNotes(node) {
-      const c = byId.get(node.id);
-      if (c) node.userNote = c;
-      if (node.children) for (const ch of node.children) applyNotes(ch);
-    }
-    if (legacy.children) for (const ch of legacy.children) applyNotes(ch);
-  }
-
-  await saveFrameworkToNote(item, legacy);
-  // Remove legacy entry to avoid confusion
-  try { await legacyStorage.deleteFramework(item.key); } catch (e) {}
-  return legacy;
 }
 
 /**
@@ -268,10 +238,7 @@ async function migrateFromLegacyStorage(item, legacyStorage) {
  * the highlight's CFI to a chapter (and possibly subsection) in the
  * framework: { chapterPage, subIndex }. Use that directly.
  *
- * Otherwise (PDF), fall back to position-based matching: walk the tree
- * in document order, attach to the deepest node whose page <= the
- * highlight's page.
- *
+ * For PDFs use the same physical-page and quotation matching as bulk reconciliation.
  * Mutates and returns the framework.
  */
 function attachHighlightToFramework(framework, highlight, hint) {
@@ -289,20 +256,14 @@ function attachHighlightToFramework(framework, highlight, hint) {
     }
   }
 
-  // Fallback: position-based for PDFs (or EPUB highlights we couldn't map)
   if (!owner) {
-    function walk(node) {
-      if (node.page != null && node.page <= highlight.pageIndex + 1) owner = node;
-      if (node.children) for (const c of node.children) walk(c);
-    }
-    for (const c of framework.children) walk(c);
-    if (!owner) owner = framework.children[0];
+    const links = typeof module !== "undefined" ? require("./annotationLinks") : AnnotationLinks;
+    const flatten = typeof module !== "undefined" ? require("./outline").outlineNodes : outlineNodes;
+    owner = links.owner(flatten(framework), highlight);
   }
-
+  if (!owner) return framework;
+  removeHighlightFromFramework(framework, highlight.key);
   if (!owner.userHighlights) owner.userHighlights = [];
-  if (highlight.key && owner.userHighlights.some(h => h.key === highlight.key)) {
-    return framework;
-  }
   owner.userHighlights.push(highlight);
   return framework;
 }
@@ -329,7 +290,7 @@ function removeHighlightFromFramework(framework, key) {
 if (typeof module !== "undefined") {
   module.exports = {
     findFrameworkNote, loadFrameworkFromNote, saveFrameworkToNote,
-    migrateFromLegacyStorage, attachHighlightToFramework,
+    attachHighlightToFramework, managedHTML, frameworkHTML,
     removeHighlightFromFramework, parseFrameworkFromNoteHTML,
   };
 }

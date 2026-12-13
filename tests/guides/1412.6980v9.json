@@ -1,0 +1,131 @@
+{
+  "title": "Adam 随机优化 | Adam: A Method for Stochastic Optimization",
+  "thesis": "Adam 用梯度及其平方的历史信息调整每个参数的更新。文中的收敛分析限定在凸问题，深度网络部分依靠实验检验。\nEN: Adam adapts each parameter update using the history of gradients and squared gradients. The paper limits its convergence analysis to convex losses and evaluates neural networks empirically.",
+  "sourceMD5": "5960b344851c685e12a021bbb31fec97",
+  "children": [
+    {
+      "label": "用梯度历史调整更新 | Adapting the update",
+      "type": "chapter",
+      "summary": "Adam 只需要一阶梯度，利用低阶矩的在线估计适应随机目标。\nEN: Adam uses first-order gradients and adaptive moment estimates to optimize a noisy objective.",
+      "evidence": {
+        "paragraph": "p1.6",
+        "start": 0,
+        "stop": 163,
+        "sha256": "d3d2845817247610ff6c040bfb7bce450a1eaf6cd67e1b1c5d706d9e543cf510"
+      },
+      "children": [
+        {
+          "label": "噪声从哪里来 | Sources of noise",
+          "type": "argument",
+          "summary": "噪声既可能来自随机抽取的小批量数据，也可能来自目标函数本身。\nEN: Minibatch sampling and noise intrinsic to the objective can both cause variation.",
+          "evidence": {
+            "paragraph": "p2.7",
+            "start": 398,
+            "stop": 535,
+            "sha256": "540de3aca10bc01c79b5c834f8614cf52565cf36bb6e739a38b9ec964406da6b"
+          },
+          "children": []
+        },
+        {
+          "label": "两条移动平均 | Two moving averages",
+          "type": "argument",
+          "summary": "分别对梯度和逐元素平方做指数平滑。两条统计量的记忆长度由不同的衰减率控制。\nEN: Separate decay rates set how long the optimizer remembers gradients and their elementwise squares.",
+          "evidence": {
+            "paragraph": "p2.8",
+            "start": 0,
+            "stop": 204,
+            "sha256": "c46fdba2c1993187611fab083653606025df7e230aa0fdc7a875a3ec78931027"
+          },
+          "children": [
+            {
+              "label": "零初始化偏差 | Initialization bias",
+              "type": "subpoint",
+              "summary": "从零开始会压低早期的矩估计。当衰减系数接近 1，初始化的影响持续更久。\nEN: Starting at zero depresses early estimates. A decay factor near one prolongs this effect.",
+              "evidence": {
+                "paragraph": "p2.8",
+                "start": 345,
+                "stop": 587,
+                "sha256": "752840864364957f57e16989b672ac3d0e9b53f516857c1a2724d0c4cff1b478"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "分析适用范围 | Scope of the analysis",
+      "type": "chapter",
+      "summary": "作者用在线学习的遗憾衡量累积损失差，损失函数序列满足凸性假设。\nEN: The authors study cumulative performance through online regret for a sequence of convex losses.",
+      "evidence": {
+        "paragraph": "p4.3",
+        "start": 0,
+        "stop": 163,
+        "sha256": "ba9b05a88280c971989675b2d43c1575c760c51f6afb859110bda8d6439c5e7b"
+      },
+      "children": [
+        {
+          "label": "与 RMSProp 的差异 | Comparison with RMSProp",
+          "type": "argument",
+          "summary": "文中带动量的 RMSProp 先缩放梯度再累积动量。Adam 从两条矩估计直接计算更新。\nEN: The momentum RMSProp variant applies momentum to rescaled gradients. Adam computes updates from its two moment estimates.",
+          "evidence": {
+            "paragraph": "p5.3",
+            "start": 238,
+            "stop": 447,
+            "sha256": "055acf086f6aa4db78ce651928b1238f99408e94d6ddd79d31b22e47604e9719"
+          },
+          "children": []
+        },
+        {
+          "label": "非凸网络的证据 | Evidence for neural networks",
+          "type": "argument",
+          "summary": "作者明确把非凸神经网络的表现归为实验发现。在这些任务上，凸损失分析无法给出性能保证。\nEN: The neural network findings are empirical. The convex analysis gives no performance guarantee for these nonconvex objectives.",
+          "evidence": {
+            "paragraph": "p6.26",
+            "start": 0,
+            "stop": 234,
+            "sha256": "01dae6b238f3dd3047298790be5e65f5aa3154d0d81c37b5cd92ea048a98974c"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "偏差校正的消融 | Testing bias correction",
+      "type": "chapter",
+      "summary": "作者在变分自编码器训练中改变两个衰减系数，考察是否启用偏差校正的影响。\nEN: The variational autoencoder experiment varies both decay factors to examine the effect of bias correction.",
+      "evidence": {
+        "paragraph": "p8.10",
+        "start": 236,
+        "stop": 305,
+        "sha256": "8ca0057426f76cf69293671a3b35034f26f465cae993dbeb411037834af74c83"
+      },
+      "children": [
+        {
+          "label": "不稳定出现的条件 | When instability appears",
+          "type": "argument",
+          "summary": "图 4 中，β₂ 接近 1 且省去校正时，训练初期尤其容易出现不稳定。\nEN: In Figure 4, omitting correction was particularly unstable in early epochs when β₂ was close to one.",
+          "evidence": {
+            "paragraph": "p8.11",
+            "start": 0,
+            "stop": 163,
+            "sha256": "eca460ca6cb70a10e08b5a823bb6a30e2fe6dc944404dc2cc113d2480e24b120"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "AdaMax 变体 | AdaMax variant",
+      "type": "chapter",
+      "summary": "作者还给出基于无穷范数的变体，用于说明自适应更新规则可以怎样扩展。\nEN: AdaMax illustrates how the adaptive update can be extended using the infinity norm.",
+      "evidence": {
+        "paragraph": "p9.2",
+        "start": 0,
+        "stop": 65,
+        "sha256": "77f70174013030afcc0da1e8d801a24a0031f3831fe53255570b956113251059"
+      },
+      "children": []
+    }
+  ]
+}

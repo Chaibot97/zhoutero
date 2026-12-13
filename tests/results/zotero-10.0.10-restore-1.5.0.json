@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "version": "10.0.10",
+  "sections": [
+    "zhoutero\\@local\\.mentat-zhoutero-outline"
+  ],
+  "papers": [
+    {
+      "pdf": "sample.pdf",
+      "clicks": [
+        [
+          "n1",
+          1,
+          "quote"
+        ],
+        [
+          "n2",
+          1,
+          "quote"
+        ],
+        [
+          "n3",
+          2,
+          "quote"
+        ],
+        [
+          "n4",
+          2,
+          "quote"
+        ]
+      ],
+      "wrongPDFBlocked": true,
+      "imported": 4,
+      "exact": 4,
+      "languageAndFold": true,
+      "leftLayout": {
+        "css": true,
+        "left": [
+          239,
+          482,
+          239,
+          482,
+          "absolute"
+        ],
+        "parent": [
+          239,
+          482,
+          239,
+          482,
+          "relative"
+        ],
+        "reading": [
+          221,
+          33,
+          221,
+          33,
+          "static"
+        ],
+        "content": [
+          221,
+          401,
+          221,
+          1086,
+          "static"
+        ],
+        "native": [
+          239,
+          40,
+          239,
+          40,
+          "static"
+        ]
+      },
+      "nativeTabs": true,
+      "orderSwitch": true,
+      "starSynced": true,
+      "citations": true,
+      "note": true,
+      "follow": true,
+      "clearedInReader": true,
+      "protected": true,
+      "jumpAfterCleaning": true,
+      "shuffledAndUnresolved": true,
+      "pageFallback": true,
+      "restored": true,
+      "starPersisted": true,
+      "reopened": true
+    }
+  ],
+  "afterQuit": {
+    "integrity": "ok",
+    "outlines": 1,
+    "activeAnnotations": 1
+  },
+  "picker": "preset path in temporary copy",
+  "releaseXpiSHA256": "682af922ab1f09fdd7bbfceaec08a493fb81d635b3957f147980b3399cdfc4cb"
+}

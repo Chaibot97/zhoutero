@@ -1,4 +1,6 @@
-pref("extensions.zhutero.provider", "anthropic");
-pref("extensions.zhutero.apiKey", "");
-pref("extensions.zhutero.model", "");
-pref("extensions.zhutero.baseUrl", "");
+pref("extensions.zhoutero.sidebar", "both");
+pref("extensions.zhoutero.codexPath", "");
+pref("extensions.zhoutero.provider", "anthropic");
+pref("extensions.zhoutero.apiKey", "");
+pref("extensions.zhoutero.model", "");
+pref("extensions.zhoutero.baseUrl", "");

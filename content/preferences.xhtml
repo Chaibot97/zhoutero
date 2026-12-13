@@ -1,6 +1,25 @@
 <groupbox onload="Zhutero_Preferences.init()">
-  <label><html:h2>Zhutero Settings</html:h2></label>
+  <label><html:h2>PDF 阅读器</html:h2></label>
+  <hbox align="center">
+    <label value="导读位置" control="zhoutero-sidebar" style="width: 110px;" />
+    <menulist id="zhoutero-sidebar" native="true" preference="extensions.zhoutero.sidebar" style="flex: 1;">
+      <menupopup>
+        <menuitem label="仅左栏" value="left" />
+        <menuitem label="仅右栏" value="right" />
+        <menuitem label="双栏" value="both" />
+      </menupopup>
+    </menulist>
+  </hbox>
+  <html:p>左栏通过 Zhoutero 图标打开，右栏在条目信息中显示。此设置适用于所有 PDF。</html:p>
+  <label><html:h2>Zhoutero · Codex 生成导读</html:h2></label>
+  <html:p>使用已登录 ChatGPT 的 Codex CLI。点击生成会将当前 PDF 的提取文本交给 Codex 并使用现有额度。</html:p>
+  <hbox align="center">
+    <label value="Codex CLI 路径" style="width: 110px;" />
+    <html:input id="zhoutero-cli" type="text" style="flex: 1;" placeholder="留空自动查找，也可指定可执行文件的绝对路径" />
+  </hbox>
+  <label><html:h2>可选的外部 API 设置</html:h2></label>
 
+  <html:p>以下选项仅供单独的外部 API 生成入口使用。使用 Codex 时可留空。</html:p>
   <hbox align="center">
     <label value="LLM Provider:" style="width: 110px;" />
     <menulist id="zhutero-provider" native="true" style="flex: 1;">
